@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Collaborative Editor</title>
+</head>
+<body>
+
+<h2>Collaborative Editor (Original Version)</h2>
+
+<textarea id="editor" style="width:100%;height:400px;"></textarea>
+
+<script>
+
+let editor = document.getElementById("editor")
+let ws = new WebSocket("ws://localhost:3000")
+
+ws.onmessage = function(event){
+
+    let data = JSON.parse(event.data)
+
+    if(data.type==="init"){
+        editor.value = data.content
+    }
+
+    if(data.type==="update"){
+        editor.value = data.content
+    }
+}
+
+editor.addEventListener("input",function(){
+
+    ws.send(JSON.stringify({
+        type:"edit",
+        content:editor.value
+    }))
+
+})
+
+</script>
+
+</body>
+</html>
